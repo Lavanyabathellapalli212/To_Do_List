@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="list.css">
+</head>
+<body >
+    <div class="highlete">
+    <h2>📝TO-DO List</h2>
+  
+    <input type="text" id="inputcontent" placeholder="eneter text" onInput="displaylist"><br>
+    <button id="taskbutton">Add Task</button>
+ 
+    <ul clas="listitems" id="tasklist"></ul>  
+  </div>
+   
+    <script>
+        // function calling 
+        function displaylist(){
+            console.log("enter a text");
+        }
+        // selction the dom
+        const inputcontent=document.getElementById("inputcontent");
+        const taskbutton=document.getElementById("taskbutton");
+        const tasklist=document.getElementById("tasklist");
+     //  Eventlistener 
+      taskbutton.addEventListener( 'click',()=>{
+       const tasktext=inputcontent.value.trim();
+
+     
+     if(tasktext === ""){
+        console.log("enter a valide text");
+      return;
+     }
+      //create list
+          const li =document.createElement("li");
+
+//       // create on span
+       const span=document.createElement("span");
+        span.textContent=tasktext;
+
+  
+//    // create delete button
+     const deletebutton=document.createElement("button");
+     deletebutton.style.color="red";
+     deletebutton.style.backgroundColor="white";
+     
+     
+     deletebutton.textContent="Delete ❌"
+
+//       //event listener
+      deletebutton.addEventListener("click" ,() =>{
+     // tasklist.removeChild("li");
+     li.remove();
+        
+      });
+//        //append the task test items 
+      li.appendChild(span);   // add the text inside of the list
+      li.appendChild(deletebutton);  //  add the delete button inside list 
+
+//          //apply list items
+         tasklist.appendChild(li)
+       // clear  the input field
+        inputcontent.value="";
+
+ });
+
+        
+    </script>
+
+
+</body>
+</html>
